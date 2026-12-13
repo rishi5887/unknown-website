@@ -1,19 +1,519 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NEED TO BUY</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Campus Eye — Real-Time Campus Intelligence &amp; Student Pulse</title>
+  <meta name="description" content="Campus Eye gives students and staff a real-time lens into campus safety, building occupancy, shuttle arrivals, community sightings, and live events." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-   <h1>1.CASIO WATCH</h1>
-   <img src ="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPaiSX7ZXp9gru-yHoUxZZ-hUlST7eJVV85F4EdpIUqA3xeymejIGKofgg&s=10" height="300"/>
-   <br>
-   <a href= "https://amzn.in/d/0aEcYcsa" target="_blank_" <button>Buy Product</button></a>
+  <!-- Top Alert / Status Ticker -->
+  <div class="status-ticker" role="region" aria-label="Live Campus Status Ticker">
+    <div class="container ticker-inner">
+      <div class="ticker-badge">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>LIVE TELEMETRY</span>
+      </div>
+      <div class="ticker-messages" id="ticker-messages">
+        <span class="ticker-item"><strong>Transit:</strong> West Loop Shuttle arriving at Student Union in 3 min</span>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <span class="ticker-item"><strong>Study Space:</strong> Main Library Floor 3 Silent Zone is 38% full (74 open seats)</span>
+        <span class="ticker-sep" aria-hidden="true">•</span>
+        <span class="ticker-item"><strong>Safe Walk:</strong> Evening escorts active across all 8 campus zones</span>
+      </div>
+      <button class="ticker-dismiss" id="dismiss-ticker" aria-label="Dismiss status ticker" title="Dismiss banner">×</button>
+    </div>
+  </div>
 
-   <br>
-   <h1>2.A proper diet</h1>
-   <p>--some types of dry fruits--</p>
-   
+  <!-- Navigation Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Campus Eye Home">
+        <span class="brand-logo" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="10" fill="url(#eyeGrad)" />
+            <path d="M6.5 18C9.2 12.6 13.4 10 18 10C22.6 10 26.8 12.6 29.5 18C26.8 23.4 22.6 26 18 26C13.4 26 9.2 23.4 6.5 18Z" stroke="white" stroke-width="2.1" stroke-linejoin="round" />
+            <circle cx="18" cy="18" r="4.2" fill="white" />
+            <circle cx="18" cy="18" r="1.8" fill="#1D4ED8" />
+            <circle cx="24.5" cy="11.5" r="2.2" fill="#34D399" stroke="#0F172A" stroke-width="1.2" />
+            <defs>
+              <linearGradient id="eyeGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#1D4ED8" />
+                <stop offset="1" stop-color="#0F172A" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Campus Eye</span>
+          <span class="brand-tag">LIVE CAMPUS LENS</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Primary Navigation">
+        <a href="#map-section" class="nav-link">Campus Map</a>
+        <a href="#spaces-section" class="nav-link">Spaces</a>
+        <a href="#feed-section" class="nav-link">Live Feed</a>
+        <a href="#safety-section" class="nav-link">Safe Walk</a>
+        <a href="#events-section" class="nav-link">Events</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="search-trigger" aria-label="Quick search campus" title="Quick search (Ctrl+K)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="kbd-hint">Ctrl K</span>
+        </button>
+        <button class="icon-btn" id="theme-toggle" aria-label="Toggle dark mode" title="Switch color theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <button class="btn btn-primary" id="open-report-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+          <span>Report Sighting</span>
+        </button>
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>8 Campus Zones Monitored • Updated <span id="last-updated-time">just now</span></span>
+          </div>
+          <h1 class="hero-title">See campus clearly, <span class="text-gradient">in real time.</span></h1>
+          <p class="hero-subtitle">
+            Campus Eye brings live building occupancy, shuttle arrivals, verified student sightings, and on-demand Safe Walk escorts into one fast, transparent view.
+          </p>
+          <div class="hero-ctas">
+            <a href="#map-section" class="btn btn-primary btn-lg">
+              <span>Explore Live Map</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <button class="btn btn-secondary btn-lg" id="hero-safewalk-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>Request Safe Walk</span>
+            </button>
+          </div>
+
+          <div class="hero-metrics" aria-label="Campus Snapshot Metrics">
+            <div class="metric-card">
+              <span class="metric-value mono" id="metric-open-seats">412</span>
+              <span class="metric-label">Open Study Seats</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-value mono" id="metric-active-reports">6</span>
+              <span class="metric-label">Live Sightings</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-value mono">3 min</span>
+              <span class="metric-label">Next West Shuttle</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-value mono text-emerald">99.2%</span>
+              <span class="metric-label">Blue-Light Uptime</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Telemetry Radar Card -->
+        <div class="hero-panel" aria-label="Live Campus Radar Preview">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <span class="panel-eyebrow mono">EYE-CAM // CAMPUS PULSE</span>
+              <h2 class="panel-heading">Live Operations Snapshot</h2>
+            </div>
+            <span class="status-chip status-live">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              NOMINAL
+            </span>
+          </div>
+
+          <div class="panel-tabs" role="tablist" aria-label="Snapshot views">
+            <button class="panel-tab active" role="tab" aria-selected="true" data-panel-tab="pulse">Pulse</button>
+            <button class="panel-tab" role="tab" aria-selected="false" data-panel-tab="shuttles">Shuttles</button>
+            <button class="panel-tab" role="tab" aria-selected="false" data-panel-tab="weather">Conditions</button>
+          </div>
+
+          <div class="panel-body" id="hero-panel-body">
+            <!-- Populated dynamically by app.js -->
+          </div>
+
+          <div class="panel-footer">
+            <span class="mono muted-text">Synced across 18 campus sensors</span>
+            <button class="text-btn" id="refresh-pulse-btn" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+              Refresh
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Campus Map & Zone Inspector -->
+    <section class="section" id="map-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow mono">01 // SPATIAL RADAR</span>
+            <h2 class="section-title">Interactive Campus Map</h2>
+            <p class="section-desc">Click any campus zone to inspect real-time crowd density, study availability, transit ETAs, and recent reports.</p>
+          </div>
+          <div class="filter-pills" id="map-filters" role="group" aria-label="Filter map zones">
+            <button class="filter-pill active" data-zone-filter="all">All Zones</button>
+            <button class="filter-pill" data-zone-filter="study">Study</button>
+            <button class="filter-pill" data-zone-filter="dining">Dining &amp; Union</button>
+            <button class="filter-pill" data-zone-filter="transit">Transit</button>
+            <button class="filter-pill" data-zone-filter="wellness">Wellness</button>
+          </div>
+        </div>
+
+        <div class="map-layout">
+          <!-- Interactive SVG Map -->
+          <div class="map-canvas-card">
+            <div class="map-legend">
+              <span class="legend-item"><i class="dot dot-quiet"></i> Quiet (&lt;45%)</span>
+              <span class="legend-item"><i class="dot dot-moderate"></i> Moderate (45–75%)</span>
+              <span class="legend-item"><i class="dot dot-busy"></i> Busy (&gt;75%)</span>
+            </div>
+
+            <div class="map-svg-wrap">
+              <svg viewBox="0 0 800 500" class="campus-svg" role="img" aria-label="Interactive map of Campus Eye zones">
+                <defs>
+                  <pattern id="gridPattern" width="40" height="40" patternUnits="userSpaceOnUse">
+                    <path d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" stroke-opacity="0.07" stroke-width="1" />
+                  </pattern>
+                </defs>
+                <rect width="800" height="500" fill="url(#gridPattern)" />
+
+                <!-- Campus Pathways & Green Quad -->
+                <path d="M 80 260 Q 280 210 420 250 T 730 220" fill="none" stroke="currentColor" stroke-opacity="0.14" stroke-width="18" stroke-linecap="round" />
+                <path d="M 380 60 L 400 440" fill="none" stroke="currentColor" stroke-opacity="0.12" stroke-width="14" stroke-linecap="round" />
+                <path d="M 180 120 L 620 390" fill="none" stroke="currentColor" stroke-opacity="0.09" stroke-width="10" stroke-linecap="round" />
+
+                <!-- Central Lawn / Quad -->
+                <ellipse cx="400" cy="245" rx="115" ry="72" class="map-lawn" />
+                <text x="400" y="249" text-anchor="middle" class="map-water-label">CENTRAL QUAD</text>
+
+                <!-- Building footprints (decorative architectural context) -->
+                <rect x="120" y="95" width="110" height="65" rx="10" class="map-building" />
+                <rect x="335" y="65" width="125" height="65" rx="10" class="map-building" />
+                <rect x="575" y="100" width="120" height="70" rx="10" class="map-building" />
+                <rect x="95" y="310" width="105" height="68" rx="10" class="map-building" />
+                <rect x="330" y="355" width="135" height="72" rx="10" class="map-building" />
+                <rect x="580" y="315" width="115" height="70" rx="10" class="map-building" />
+                <rect x="215" y="210" width="58" height="45" rx="8" class="map-building" />
+                <rect x="520" y="210" width="66" height="48" rx="8" class="map-building" />
+
+                <!-- Interactive Zone Markers (managed via JS for active state & filtering) -->
+                <g id="map-pins-layer"></g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Selected Zone Inspector -->
+          <aside class="zone-inspector" id="zone-inspector" aria-live="polite">
+            <!-- Populated by app.js -->
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Space & Facility Occupancy -->
+    <section class="section section-alt" id="spaces-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow mono">02 // FACILITY TELEMETRY</span>
+            <h2 class="section-title">Live Space Availability</h2>
+            <p class="section-desc">Real-time headcounts, noise levels, and outlet access. Star your favorite spots to keep them pinned.</p>
+          </div>
+          <div class="spaces-controls">
+            <label class="toggle-chip">
+              <input type="checkbox" id="filter-starred-only" />
+              <span>Pinned Only (<span id="starred-count">0</span>)</span>
+            </label>
+            <select id="spaces-sort" class="select-input" aria-label="Sort spaces">
+              <option value="quietest">Sort: Least Crowded</option>
+              <option value="busiest">Sort: Most Active</option>
+              <option value="name">Sort: Name (A–Z)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="spaces-grid" id="spaces-grid">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Campus Feed & Sightings -->
+    <section class="section" id="feed-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow mono">03 // COMMUNITY RADAR</span>
+            <h2 class="section-title">Campus Feed &amp; Sightings</h2>
+            <p class="section-desc">Crowdsourced sightings, shuttle alerts, maintenance updates, and lost &amp; found — verified by students on the ground.</p>
+          </div>
+          <button class="btn btn-primary" id="feed-report-btn" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+            Post Update
+          </button>
+        </div>
+
+        <div class="feed-toolbar">
+          <div class="filter-pills" id="feed-filters" role="group" aria-label="Filter feed by category">
+            <button class="filter-pill active" data-feed-filter="all">All</button>
+            <button class="filter-pill" data-feed-filter="Safety">Safety</button>
+            <button class="filter-pill" data-feed-filter="Transit">Transit</button>
+            <button class="filter-pill" data-feed-filter="Spaces">Spaces</button>
+            <button class="filter-pill" data-feed-filter="Events">Events</button>
+            <button class="filter-pill" data-feed-filter="Lost & Found">Lost &amp; Found</button>
+          </div>
+          <div class="search-inline">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="feed-search" placeholder="Filter sightings by keyword or building..." aria-label="Filter sightings" />
+          </div>
+        </div>
+
+        <div class="feed-list" id="feed-list">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Safety & Safe Walk Section -->
+    <section class="section section-alt" id="safety-section">
+      <div class="container safety-grid">
+        <div class="safety-info">
+          <span class="section-eyebrow mono">04 // CAMPUS PROTECTION</span>
+          <h2 class="section-title">Safe Walk &amp; Emergency Hub</h2>
+          <p class="section-desc">
+            Request a trained student safety escort from any lit campus zone, check Blue-Light beacon health, or contact campus dispatch in one tap.
+          </p>
+
+          <div class="safety-cards">
+            <div class="safety-mini-card">
+              <div class="safety-icon safety-icon-blue">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <h3>Campus Dispatch (24/7)</h3>
+                <p class="mono">555-0199 • Avg response 2m 15s</p>
+              </div>
+            </div>
+            <div class="safety-mini-card">
+              <div class="safety-icon safety-icon-green">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              </div>
+              <div>
+                <h3>Blue-Light Beacon Network</h3>
+                <p class="mono">42 / 42 Beacons Online • Last ping 12s ago</p>
+              </div>
+            </div>
+            <div class="safety-mini-card">
+              <div class="safety-icon safety-icon-amber">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <div>
+                <h3>Late-Night Safe Ride Van</h3>
+                <p class="mono">Runs 7:00 PM – 3:00 AM • 4 Vans Active</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Safe Walk Request Form -->
+        <div class="safewalk-card">
+          <div class="safewalk-header">
+            <h3>Request a Safe Walk Escort</h3>
+            <span class="status-chip status-live">4 Escorts Ready</span>
+          </div>
+
+          <form id="safewalk-form" class="safewalk-form">
+            <div class="form-group">
+              <label for="sw-pickup">Pickup Location</label>
+              <select id="sw-pickup" required>
+                <option value="Main Library (North Entrance)">Main Library (North Entrance)</option>
+                <option value="Student Union Atrium">Student Union Atrium</option>
+                <option value="Engineering Quad">Engineering Quad</option>
+                <option value="Science Center Labs">Science Center Labs</option>
+                <option value="West Transit Hub">West Transit Hub</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="sw-dropoff">Destination</label>
+              <select id="sw-dropoff" required>
+                <option value="North Residence Halls">North Residence Halls</option>
+                <option value="West Transit Hub">West Transit Hub</option>
+                <option value="South Parking Deck">South Parking Deck</option>
+                <option value="Graduate Apartments">Graduate Apartments</option>
+                <option value="Student Union Atrium">Student Union Atrium</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="sw-group">Party Size</label>
+                <select id="sw-group">
+                  <option value="1">1 person</option>
+                  <option value="2">2 people</option>
+                  <option value="3">3+ people</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="sw-note">Jacket / Landmark (optional)</label>
+                <input type="text" id="sw-note" placeholder="e.g., Navy hoodie near bike rack" maxlength="60" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Dispatch Safe Walk Escort</button>
+          </form>
+
+          <div class="safewalk-status" id="safewalk-status" hidden>
+            <!-- Filled on submission -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Today's Campus Events -->
+    <section class="section" id="events-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow mono">05 // HAPPENING TODAY</span>
+            <h2 class="section-title">Campus Events Radar</h2>
+            <p class="section-desc">Pop-ups, talks, club fairs, and late-night study fuel happening across campus today.</p>
+          </div>
+        </div>
+
+        <div class="events-grid" id="events-grid">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <span class="brand-name">Campus Eye</span>
+          <span class="brand-tag">LIVE CAMPUS LENS</span>
+        </div>
+        <p class="footer-desc">
+          A student-centered campus intelligence portal for transparent safety telemetry, real-time study spaces, and community awareness.
+        </p>
+        <p class="footer-note mono">Demo Portal • All telemetry &amp; dispatch feeds are simulated locally.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <a href="#map-section">Campus Map</a>
+        <a href="#spaces-section">Space Availability</a>
+        <a href="#feed-section">Live Feed</a>
+        <a href="#safety-section">Safe Walk</a>
+        <a href="#events-section">Events Radar</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Contacts</h4>
+        <span class="footer-meta">Emergency: <strong>911</strong></span>
+        <span class="footer-meta">Campus Safety: <strong>555-0199</strong></span>
+        <span class="footer-meta">Facilities Desk: <strong>555-0142</strong></span>
+        <span class="footer-meta">Transit Info: <strong>555-0177</strong></span>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Campus Eye. Built for smarter, safer campuses.</span>
+      <span class="mono">System Status: <span class="text-emerald">All Services Operational</span></span>
+    </div>
+  </footer>
+
+  <!-- Report Sighting Modal -->
+  <div class="modal-backdrop" id="report-modal" hidden role="dialog" aria-modal="true" aria-labelledby="report-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="section-eyebrow mono">COMMUNITY REPORT</span>
+          <h3 id="report-modal-title">Post a Campus Sighting</h3>
+        </div>
+        <button class="modal-close" id="close-report-modal" aria-label="Close modal">×</button>
+      </div>
+
+      <form id="report-form" class="modal-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="rep-category">Category</label>
+            <select id="rep-category" required>
+              <option value="Spaces">Spaces &amp; Crowds</option>
+              <option value="Transit">Transit &amp; Parking</option>
+              <option value="Safety">Safety &amp; Hazards</option>
+              <option value="Events">Pop-up / Events</option>
+              <option value="Lost & Found">Lost &amp; Found</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="rep-location">Campus Zone</label>
+            <select id="rep-location" required>
+              <option value="Main Library">Main Library</option>
+              <option value="Student Union">Student Union</option>
+              <option value="Engineering Quad">Engineering Quad</option>
+              <option value="Science Center">Science Center</option>
+              <option value="North Residence Halls">North Residence Halls</option>
+              <option value="West Transit Hub">West Transit Hub</option>
+              <option value="Rec & Wellness Center">Rec &amp; Wellness Center</option>
+              <option value="Botanical Courtyard">Botanical Courtyard</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="rep-title">Headline</label>
+          <input type="text" id="rep-title" required maxlength="80" placeholder="e.g., 3rd floor silent wing has plenty of open booths" />
+        </div>
+
+        <div class="form-group">
+          <label for="rep-details">Details</label>
+          <textarea id="rep-details" rows="3" required maxlength="260" placeholder="Share helpful specifics (exact entrance, wait time, description)..."></textarea>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancel-report-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Publish to Live Feed</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Quick Search Modal (Ctrl+K) -->
+  <div class="modal-backdrop" id="search-modal" hidden role="dialog" aria-modal="true" aria-labelledby="search-modal-title">
+    <div class="modal-card modal-search-card">
+      <div class="search-modal-input-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="search" id="global-search-input" placeholder="Search campus buildings, spaces, sightings, or events..." aria-label="Search Campus Eye" />
+        <button class="modal-close" id="close-search-modal" aria-label="Close search">Esc</button>
+      </div>
+      <div class="search-results" id="global-search-results">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
 </body>
 </html>
